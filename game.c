@@ -13,7 +13,7 @@ static assteroid_t *g_player;
 static assteroid_t *g_bullet;
 static int g_score = 0;
 static int g_active = 0;
-static const float g_scale = 0.5f;
+static const float g_scale = 0.33f;
 
 #ifndef LOG_DEBUG
 #define LOG_DEBUG(x, ...)
