@@ -194,24 +194,7 @@ uint32_t assGsHeight()
 
 void assGsClear(const color_t *color)
 {
-	//q = draw_clear(q, 0, g_origin[0], g_origin[1], g_frame.width, g_frame.height, 0, 0, 0);
-	xyz_t v0 = {
-		.x = ftoi4(g_origin[0]),
-		.y = ftoi4(g_origin[1]),
-		.z = 0
-	};
-
-	xyz_t v1 = {
-		.x = ftoi4(g_origin[0] + g_frame.width),
-		.y = ftoi4(g_origin[1] + g_frame.height),
-		.z = 0
-	};
-
-	q = draw_prim_start(q, 0, (prim_t *)&g_sprite, (color_t *)color);
-	q->dw[0] = v0.xyz;
-	q->dw[1] = v1.xyz;
-	q++;
-	q = draw_prim_end(q, 2, DRAW_XYZ_REGLIST);
+	q = draw_clear(q, 0, g_origin[0], g_origin[1], g_frame.width, g_frame.height, color->r, color->g, color->b);
 }
 
 void assGsDrawMesh(const mesh_t *mesh, const color_t *color, const VU_MATRIX *m)
