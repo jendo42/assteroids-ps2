@@ -10,6 +10,6 @@ void assInputInit();
 void assDebugInit();
 void assDebug(const char * format, const char *func, int line, ...);
 bool assLoadModule(const char *name);
-bool assWaitPad(int port, int slot);
+bool assWaitPad(int port, int slot, bool block);
 void assUpdateIO(void *data);
 float assGetTime();

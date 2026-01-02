@@ -53,6 +53,8 @@ struct io
 	int height;
 	bool resize;
 	bool resize_image;
+
+	bool padDisconnected;
 };
 
 void assGameUpdate(io_t *io);

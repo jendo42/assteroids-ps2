@@ -45,9 +45,9 @@ bool assLoadModule(const char *name)
 	return true;
 }
 
-bool assWaitPad(int port, int slot)
+bool assWaitPad(int port, int slot, bool block)
 {
-	while(1) {
+	do {
 		int state = padGetState(port, slot);
 		switch(state) {
 			case PAD_STATE_FINDPAD:
@@ -63,7 +63,8 @@ bool assWaitPad(int port, int slot)
 				// pad is not ready
 				return false;
 		}
-	}
+	} while (block);
+	return false;
 }
 
 void assInputInit()
@@ -97,18 +98,24 @@ void assUpdateIO(void *iop)
 	static int lastPadState = 0;
 	int padState = padGetState(0, 0);
 	if (padState != lastPadState) {
-		if (lastPadState == PAD_STATE_DISCONN && padState == PAD_STATE_EXECCMD) {
-			if (assWaitPad(0, 0)) {
-				// PAD_MMODE_LOCK does not allow to change PAD mode by user
-				padSetMainMode(0, 0, PAD_MMODE_DUALSHOCK, PAD_MMODE_LOCK);
-				assWaitPad(0, 0);
-				padEnterPressMode(0, 0);
-				assWaitPad(0, 0);
-				LOG_DEBUG("PAD RESET!");
-			}
+		switch (lastPadState) {
+			case PAD_STATE_DISCONN:
+				if (assWaitPad(0, 0, false)) {
+					// PAD_MMODE_LOCK does not allow to change PAD mode by user
+					padSetMainMode(0, 0, PAD_MMODE_DUALSHOCK, PAD_MMODE_LOCK);
+					assWaitPad(0, 0, true);
+					padEnterPressMode(0, 0);
+					assWaitPad(0, 0, true);
+					lastPadState = padGetState(0, 0);
+					LOG_DEBUG("PAD RESET!");
+				}
+				break;
+			default:
+				lastPadState = padState;
+				break;
 		}
-		lastPadState = padState;
 	}
+	io->padDisconnected = lastPadState == PAD_STATE_DISCONN;
 
 	// handle pad action
 	struct padButtonStatus buttons;

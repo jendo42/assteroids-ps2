@@ -333,6 +333,9 @@ static void drawOsd(io_t *io)
 			assGsDrawText(15, 35, "You WIN", &g_color_white, &osd);
 			break;
 	}
+	if (io->padDisconnected) {
+		assGsDrawText(110.0f, 100.0f, "No controller", &g_color_red, &g_osd);
+	}
 }
 
 void assGameUpdate(io_t *io)
