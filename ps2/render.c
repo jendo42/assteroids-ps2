@@ -159,6 +159,7 @@ uint32_t assGsEndFrame()
 void assGsExecute()
 {
 	// Now send our current dma chain & Wait for scene to finish drawing
+	dma_wait_fast();
 	dma_channel_send_chain(DMA_CHANNEL_GIF, dmatag, q - dmatag, 0, 0);
 }
 
