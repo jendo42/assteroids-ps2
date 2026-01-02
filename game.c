@@ -263,7 +263,7 @@ static void restartLevel()
 		assteroid_t *ass = allocAsteroid();
 		generateAss(ass);
 		ass->m_state = ASS_Dead;
-		ass->m_alpha = assRandRange(0.1f, 0.5f);
+		ass->m_alpha = assRandRange(0.1f, 0.3f);
 		ass->m_scale *= 0.1f;
 	}
 }
