@@ -151,7 +151,7 @@ uint32_t assGsEndFrame()
 	q = draw_finish(q);
 
 	// Define our dmatag for the dma chain.
-	uint32_t cnt = (q - g_gifList[g_context]->data);
+	uint32_t cnt = (q - dmatag);
 	DMATAG_END(dmatag, cnt - 1, 0, 0, 0);
 	return cnt;
 }
@@ -159,7 +159,7 @@ uint32_t assGsEndFrame()
 void assGsExecute()
 {
 	// Now send our current dma chain & Wait for scene to finish drawing
-	dma_channel_send_chain(DMA_CHANNEL_GIF, g_gifList[g_context]->data, q - g_gifList[g_context]->data, 0, 0);
+	dma_channel_send_chain(DMA_CHANNEL_GIF, dmatag, q - dmatag, 0, 0);
 }
 
 void assGsWait()
