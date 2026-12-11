@@ -1,3 +1,5 @@
 **.elf*
 *.o
 *.d
+linux/build/
+linux/assteroids
